@@ -2,8 +2,8 @@
 <html lang="en">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Jin Liu | Software Engineer</title>
-<meta name="description" content="Jin Liu, a San Francisco software engineer working on data platforms, machine learning and biomedical imaging.">
+<title>Jin Liu | Senior Machine Learning Engineer</title>
+<meta name="description" content="Jin Liu is a senior machine learning engineer at Genentech in San Francisco. Explore his work on AI platforms, research tools and biomedical imaging.">
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#f7faff;color:#112644;font:16px system-ui}
@@ -26,9 +26,14 @@ a:hover{color:#963e24}
 section{margin-top:42px}
 article{border-top:1px solid #cbd7e5;padding:22px 0;display:grid;grid-template-columns:32% 1fr;gap:20px}
 article p{margin:0}
+article p+p{margin-top:10px}
+article h3{font-size:1.08rem}
+.date{display:block;font-size:.92rem;color:#50647c;margin-top:5px;font-weight:400}
+.links{max-width:250px}
+@media(max-width:740px){.links{max-width:none}}
 section h2{font-size:1.35rem;margin-bottom:18px}
 .intro{display:flex;justify-content:space-between;align-items:baseline;gap:24px}
-.links{display:flex;gap:20px;font-weight:600}
+.links{display:flex;flex-wrap:wrap;gap:20px;font-weight:600}
 @media(max-width:740px){article,.intro{display:grid;grid-template-columns:1fr;gap:10px}}
 </style>
 <header>
@@ -44,10 +49,47 @@ section h2{font-size:1.35rem;margin-bottom:18px}
 <div class="intro">
 <div>
 <h2>Hi, I’m Jin Liu.</h2>
-<p>I’m a software engineer in San Francisco. I’ve built APIs for machine learning at Primer.ai and studied how neural networks can reduce noise in low-field MRI scans at UCSF.</p>
+<p>I’m a senior machine learning engineer at Genentech in San Francisco. I build tools that help scientists search research papers, explore clinical trials and find relevant patents. I also build the infrastructure that gives developers access to language models.</p>
 </div>
-<div class="links"><a href="https://github.com/JinL0">GitHub</a><a href="https://www.linkedin.com/in/jin-liu-a5b697140/">LinkedIn</a></div>
+<div class="links"><a href="https://github.com/JinL0">GitHub</a><a href="https://www.linkedin.com/in/jin-liu-a5b697140/">LinkedIn</a><a href="https://scholar.google.com/citations?user=W1PynqcAAAAJ&amp;hl=en">Google Scholar</a></div>
 </div>
+<section>
+<h2>Experience</h2>
+<article>
+<h3>Genentech · gRED<span class="date">Jun 2023 – Present</span></h3>
+<div>
+<p>I joined as an ML engineering intern and now work as a senior machine learning engineer. I built a chat platform where employees can use internal models, GPT, Claude and Gemini in one place.</p>
+<p>I designed and run a model gateway that lets teams request access once, replacing weeks of separate vendor reviews. I also built a service that lets research and legal teams query drug, clinical and patent data in plain language.</p>
+</div>
+</article>
+<article>
+<h3>UCSF · Center for Intelligent Imaging<span class="date">Jun 2022 – Jul 2023</span></h3>
+<p>As a student researcher, I trained breast cancer detection models on more than 2,000 cases using PyTorch and MONAI. I also combined U-Net and ResNet to reduce noise in low-field MRI scans.</p>
+</article>
+<article>
+<h3>Primer.ai · Core Platform<span class="date">Mar 2021 – Apr 2022</span></h3>
+<p>As a software engineer, I built APIs for text classifiers and usage credits. I improved bulk upload validation, reducing file format errors by 90%.</p>
+</article>
+<article>
+<h3>IoTium and Kaazing<span class="date">2019 – 2021</span></h3>
+<p>At IoTium, I automated AWS deployments and built tools to monitor service availability. Before that, I worked on a multithreaded Java proxy as an intern at Kaazing.</p>
+</article>
+</section>
+<section>
+<h2>Selected publications</h2>
+<article>
+<h3>SpatialAgent<span class="date">bioRxiv · 2025</span></h3>
+<p><a href="https://doi.org/10.1101/2025.04.03.646459">An autonomous AI agent for spatial biology</a></p>
+</article>
+<article>
+<h3>Medical imaging<span class="date">American Journal of Roentgenology · 2025</span></h3>
+<p><a href="https://doi.org/10.2214/AJR.25.32729">Multimodal large language model with knowledge retrieval using flowchart embedding for forming follow-up recommendations for pancreatic cystic lesions</a></p>
+</article>
+<article>
+<h3>HypoGeneAgent<span class="date">arXiv · 2025</span></h3>
+<p><a href="https://arxiv.org/abs/2509.09740">A hypothesis language agent for gene-set cluster resolution selection using Perturb-seq datasets</a></p>
+</article>
+</section>
 <section>
 <h2>Featured project</h2>
 <article>
@@ -56,8 +98,9 @@ section h2{font-size:1.35rem;margin-bottom:18px}
 </article>
 </section>
 <section>
-<h2>Background</h2>
-<p>I studied computer science at UC Berkeley and earned a master’s in biomedical imaging at UCSF. Before my imaging research, I worked on cloud infrastructure at IoTium and machine learning services at Primer.ai.</p>
+<h2>Education and certification</h2>
+<p>I earned a bachelor’s degree in computer science at UC Berkeley in 2019 and a master’s in biomedical imaging at UCSF in 2023.</p>
+<p>Certified Kubernetes Administrator (CKA) · Valid through March 2027</p>
 </section>
 </main>
 <script>

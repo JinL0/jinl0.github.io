@@ -125,6 +125,31 @@ function paint(){
  for(let i=0;i<w;i++){let y=h*(.96-.095*Math.abs(2*i/w-1)+.012*Math.cos(i*.07));box(i,y-r()*5,1,h-y+6,ink)
  if(r()<.27){let t=r()*9;box(i,y-t,1,t+1,leaf);if(r()<.45)box(i-1,y-t,3,2,r()<.55?light:'#ff9983')}}
 }
-buttons.forEach((b,i)=>b.onclick=()=>{mode=i;paint();buttons.forEach((el,j)=>el.setAttribute('aria-pressed',j===i))})
-onresize=paint;paint()
+function sceneAt(hour){
+ return hour < 6 || hour >= 20 ? 2 : hour >= 17 ? 1 : 0
+}
+function selectScene(index){
+ mode=index
+ buttons.forEach((button,i)=>button.setAttribute('aria-pressed',String(i===index)))
+ paint()
+}
+// Keep manual selections until the next local time period.
+let lastPeriod
+function syncClock(){
+ const now=new Date()
+ const scene=sceneAt(now.getHours())
+ const start=new Date(now)
+ if(now.getHours()<6) start.setDate(start.getDate()-1)
+ start.setHours([6,17,20][scene],0,0,0)
+ if(lastPeriod!==start.getTime()){
+  lastPeriod=start.getTime()
+  selectScene(scene)
+ }
+}
+buttons.forEach((button,i)=>button.onclick=()=>selectScene(i))
+onresize=paint
+syncClock()
+setInterval(syncClock,1000)
+document.addEventListener('visibilitychange',syncClock)
+window.addEventListener('pageshow',syncClock)
 </script></html>

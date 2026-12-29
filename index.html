@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Jin Liu | Software Engineer</title>
+<meta name="description" content="Jin Liu, a San Francisco software engineer working on data platforms, machine learning and biomedical imaging.">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f7faff;color:#112644;font:16px system-ui}
+canvas{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated}
+header{position:relative;height:clamp(310px,46svh,510px);display:grid;justify-items:center}
+h1{position:absolute;top:32%;transform:translateY(-50%);margin:0; width:min(64vw,47vh,420px);filter:drop-shadow(0 .4vw #273763) drop-shadow(0 .2vw #273763)}
+svg{display:block;width:100%}
+nav{color:white;position:absolute;bottom:7%;display:flex;gap:4px;padding:5px;border:1px solid #ffffff6b;background:#081933ce;border-radius:30px;box-shadow:0 4px 18px #00102945}
+button{border:none;color:inherit;background:none;border-radius:24px;display:flex;align-items:center;gap:8px;font:500 .94rem system-ui;padding:11px 17px;cursor:pointer}
+button:hover{background:#ffffff26}
+button[aria-pressed=true]{background:#fffbea;color:#152440}
+button svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+@media(max-width:400px){button{padding:10px;gap:5px}}
+main{max-width:960px;margin:auto;padding:clamp(32px,5vw,64px) 6% 80px;box-sizing:content-box}
+h2,h3,p{margin:0}
+h2{font-size:clamp(1.55rem,3vw,2rem);letter-spacing:-.04em}
+p{line-height:1.65;color:#3c526b;max-width:64ch;margin-top:8px}
+a{color:#125ca1;text-underline-offset:4px}
+a:hover{color:#963e24}
+section{margin-top:42px}
+article{border-top:1px solid #cbd7e5;padding:22px 0;display:grid;grid-template-columns:32% 1fr;gap:20px}
+article p{margin:0}
+section h2{font-size:1.35rem;margin-bottom:18px}
+.intro{display:flex;justify-content:space-between;align-items:baseline;gap:24px}
+.links{display:flex;gap:20px;font-weight:600}
+@media(max-width:740px){article,.intro{display:grid;grid-template-columns:1fr;gap:10px}}
+</style>
+<header>
+<canvas aria-hidden="true"></canvas>
+<h1 aria-label="Jin Liu"><svg viewBox="0 0 37 9" fill="#fffdeb" shape-rendering="crispEdges" aria-hidden="true"></svg></h1>
+<nav aria-label="Time of day">
+<button aria-pressed="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>Day</button>
+<button><svg viewBox="0 0 24 24"><path d="M2 17h20M5 21h14M7 14a5 5 0 0 1 10 0M12 3v3M4 7l2 2m12 0 2-2M2 14h1m18 0h1"/></svg>Sunset</button>
+<button><svg viewBox="0 0 24 24"><path d="M20 15A9 9 0 0 1 9 4a9 9 0 1 0 11 11Z"/></svg>Night</button>
+</nav>
+</header>
+<main>
+<div class="intro">
+<div>
+<h2>Hi, I’m Jin Liu.</h2>
+<p>I’m a software engineer in San Francisco. I’ve built APIs for machine learning at Primer.ai and studied how neural networks can reduce noise in low-field MRI scans at UCSF.</p>
+</div>
+<div class="links"><a href="https://github.com/JinL0">GitHub</a><a href="https://www.linkedin.com/in/jin-liu-a5b697140/">LinkedIn</a></div>
+</div>
+<section>
+<h2>Selected projects</h2>
+<article>
+<h3><a href="https://github.com/JinL0/ha-org">HA-ORG</a></h3>
+<p>Who requested a code change, which agent wrote it, and who reviewed it? I use an ontology and SPARQL queries to trace those decisions across pull requests.</p>
+</article>
+<article>
+<h3><a href="https://jinl0.github.io/nvdadigitaltwins/">NVIDIA Digital Twins</a></h3>
+<p>An interactive map of NVIDIA’s digital twin tools. Explore how the products connect or read <a href="https://jinl0.github.io/nvdadigitaltwins/docs.html">how I built the map</a> from public product pages.</p>
+</article>
+<article>
+<h3><a href="https://github.com/JinL0/ray-serve-llama">Llama on Ray Serve</a></h3>
+<p>A chatbot that connects a Streamlit interface to a Llama 2 7B model running on Ray Serve.</p>
+</article>
+</section>
+<section>
+<h2>Background</h2>
+<p>I studied computer science at UC Berkeley and earned a master’s in biomedical imaging at UCSF. Before my imaging research, I worked on cloud infrastructure at IoTium and machine learning services at Primer.ai.</p>
+</section>
+</main>
+<script>
+const dot=['11','11','00','11','11','11','11','11','11']
+const letters=[
+ ['1111111','1111111','0000110','0000110','0000110','0000110','1100110','1111110','0111100'],
+ dot,
+ ['110110','111111','110011','110011','110011','110011'],
+ ['11','11','11','11','11','11','11','111111','111111'],
+ dot,
+ ['110011','110011','110011','110011','111111','011111']]
+let offset=0,mark=''
+letters.forEach((rows,i)=>{
+ if(i===3)offset+=3
+ rows.forEach((row,y)=>[...row].forEach((bit,x)=>{if(+bit)mark+='<rect x="'+(offset+x)+'" y="'+(9-rows.length+y)+'" width="1" height="1"/>'}))
+ offset+=Math.max(...rows.map(row=>row.length))+1
+})
+document.querySelector('h1 svg').innerHTML=mark
+const canvas=document.querySelector('canvas'),ctx=canvas.getContext('2d'),buttons=[...document.querySelectorAll('button')]
+let mode=0
+function paint(){
+ const unit=Math.max(2,canvas.clientWidth/520,canvas.clientHeight/310),w=canvas.width=Math.round(canvas.clientWidth/unit),h=canvas.height=Math.round(canvas.clientHeight/unit),lake=Math.round(.65*h)
+ let seed=281,r=()=> (seed=seed*16807%2147483647)/2147483647
+ const box=(x,y,a,b,c)=>{ctx.fillStyle=c;ctx.fillRect(Math.floor(x),Math.floor(y),Math.ceil(a),Math.ceil(b))}
+ const [sky,low,light,shade,far,snow,mid,forest,near,ink,water,glint,leaf]=[
+ '3984df 99e2ff fffde2 c5e7ff 82bce8 ecfaff 508eca 2769a0 144c69 092740 42b8d2 b6f5ed 268576',
+ '704896 ffaf78 fff0ac f08c87 bd7192 ffc1a0 8e5684 603e73 392f59 191d3f b96683 ffce94 884964',
+ '081333 455998 c8eeff 485594 364883 8ea8dc 283971 1b2854 101e40 060f25 224681 82bcfa 1b3855'][mode].split(' ').map(v=>'#'+v)
+ function gradient(y,end,a,b){let g=ctx.createLinearGradient(0,y,0,end);g.addColorStop(0,a);g.addColorStop(1,b);box(0,y,w,end-y,g)}
+ gradient(0,lake,sky,low)
+ function disc(x,y,d,c){for(let j=-d;j<=d;j++){let t=Math.round(Math.sqrt(d*d-j*j));box(x-t,y+j,2*t+1,1,c)}}
+ if(mode===2)for(let i=0;i<w*h/510;i++){let x=r()*w,y=r()*lake;box(x,y,1,1,light);if(i%13===0){box(x-1,y,3,1,light);box(x,y-1,1,3,light)}}
+ let sx=w*.77,sy=h*(mode===1?.475:.176)
+ disc(sx,sy,Math.round(h*.054),mode===0?'#fff6b0':light)
+ for(let [u,v,s] of [[.05,.21,1],[.29,.118,.45],[.93,.35,1.1],[.63,.19,.33],[.17,.44,.55],[.8,.408,.38]]){
+ let x=u*w,y=v*h,d=Math.min(h,w)*.053*s
+ for(let i=0;i<14;i++){let p=(r()-.5)*6*d,t=d*(.36+r()*.72)*(1-Math.abs(p)/(5*d));disc(x+p,y-t,Math.ceil(t),mode===2?mid:light)}
+ box(x-3.6*d,y-2,d*7,3,shade)
+ for(let i=0;i<7;i++)box(x+(r()-.6)*8*d,y+r()*6,d*r()*2,1,shade)
+ }
+ for(let i=0;i<5;i++){let x=w*(.03+i*.025),y=h*(.30+r()*.08);box(x,y,2,1,ink);box(x+2,y+1,2,1,ink);box(x+4,y,2,1,ink)}
+ function tree(x,y,t,c,highlight){
+ box(x-1,y-t,2,t,c)
+ for(let k=2;k<t*.91;k++){let a=Math.floor((k*.21)*(1-(k%Math.max(3,Math.floor(t/6)))/t*2)+r()*1.6);box(x-a,y-t+k,2*a+1,1,c);if(highlight&&r()>.38)box(x-a,y-t+k,1+r()*a*.68,1,highlight)}
+ }
+ for(let j=0;j<3;j++){
+ let noise=0
+ for(let x=0;x<w;x++){
+ let u=x/w;noise=noise*.91+r()*1.6-.8
+ let z=h*([.585,.61,.646][j]-Math.abs(u-.52)*[.22,.17,.14][j]-.085*Math.abs(Math.sin(u*11+j*3.7))*(1-j*.39)-.023*Math.sin(u*29+j))+noise
+ box(x,z,1,lake-z,[far,mid,forest][j])
+ if(!j&&z<h*.505)box(x,z,1,(h*.505-z)*(.2+r()*.4),snow)
+ if(j===2&&x%2===0)tree(x,z+2,3+r()*7,forest)
+ }}
+ gradient(lake,h,water,mid)
+ for(let i=0;i<w*1.35;i++){let x=r()*w,y=lake+r()*(h-lake);box(x,y,1+r()*9,1,r()>.6?glint+'88':forest+'55')}
+ for(let i=0;i<76;i++){let t=r();box(sx+(r()-.5)*(12+55*t)-3,lake+t*h*.28,r()*11+1,1,light)}
+ for(let side of [0,1])for(let j=0;j<2;j++){
+ let length=w*(j?.335:.41)
+ for(let i=0;i<length;i++){
+ let x=side?w-i-1:i,f=1-i/length,y=h*((j?.92:.744)-f*.068+.012*Math.sin(i*.09)),c=j?ink:near
+ box(x,y,1,j?h-y:Math.max(1,h*.085*f),c)
+ if(i%4===0)tree(x,y+1,3+(r()*.21+.086)*h*f,c,j?leaf:forest)
+ }}
+ for(let i=0;i<w;i++){let y=h*(.96-.095*Math.abs(2*i/w-1)+.012*Math.cos(i*.07));box(i,y-r()*5,1,h-y+6,ink)
+ if(r()<.27){let t=r()*9;box(i,y-t,1,t+1,leaf);if(r()<.45)box(i-1,y-t,3,2,r()<.55?light:'#ff9983')}}
+}
+buttons.forEach((b,i)=>b.onclick=()=>{mode=i;paint();buttons.forEach((el,j)=>el.setAttribute('aria-pressed',j===i))})
+onresize=paint;paint()
+</script></html>

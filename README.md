@@ -1,7 +1,14 @@
 # Jin Liu
-## About Me 
-- LinkedIn: [LinkedIn](https://www.linkedin.com/in/jin-liu-a5b697140/)
-- Personal Website [https://jinl0.github.io/](https://jinl0.github.io/)
+
+I’m a software engineer based in San Francisco. My work spans cloud infrastructure, machine learning APIs and biomedical imaging. At UCSF, I worked on breast cancer detection and low-field MRI denoising.
+
+[Portfolio](https://jinl0.github.io/) · [GitHub](https://github.com/JinL0) · [LinkedIn](https://www.linkedin.com/in/jin-liu-a5b697140/)
+
+## Selected projects
+
+- [HA-ORG](https://github.com/JinL0/ha-org) traces how people and coding agents request, review and merge changes using an ontology and SPARQL queries.
+- [NVIDIA Digital Twins](https://jinl0.github.io/nvdadigitaltwins/) maps relationships between NVIDIA products. The [technical guide](https://jinl0.github.io/nvdadigitaltwins/docs.html) explains how the map is generated.
+- [Llama on Ray Serve](https://github.com/JinL0/ray-serve-llama) connects a Streamlit chatbot to a Llama 2 7B inference service.
 
 ## Experience
 

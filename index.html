@@ -35,6 +35,9 @@ section h2{font-size:1.35rem;margin-bottom:18px}
 .intro{display:flex;justify-content:space-between;align-items:baseline;gap:24px}
 .links{display:flex;flex-wrap:wrap;gap:20px;font-weight:600}
 @media(max-width:740px){article,.intro{display:grid;grid-template-columns:1fr;gap:10px}}
+#motion{position:absolute;right:12px;top:12px;padding:11px;background:#08193399;color:white;border:1px solid #ffffff70}
+#motion:hover{background:#081933de}
+#motion svg{fill:currentColor;stroke:none;width:17px;height:17px}
 </style>
 <header>
 <canvas aria-hidden="true"></canvas>
@@ -44,6 +47,7 @@ section h2{font-size:1.35rem;margin-bottom:18px}
 <button><svg viewBox="0 0 24 24"><path d="M2 17h20M5 21h14M7 14a5 5 0 0 1 10 0M12 3v3M4 7l2 2m12 0 2-2M2 14h1m18 0h1"/></svg>Sunset</button>
 <button><svg viewBox="0 0 24 24"><path d="M20 15A9 9 0 0 1 9 4a9 9 0 1 0 11 11Z"/></svg>Night</button>
 </nav>
+<button id="motion" aria-label="Pause animation" title="Pause animation"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 2h4v12H3zM9 2h4v12H9z"/></svg></button>
 </header>
 <main>
 <div class="intro">
@@ -119,29 +123,47 @@ letters.forEach((rows,i)=>{
  offset+=Math.max(...rows.map(row=>row.length))+1
 })
 document.querySelector('h1 svg').innerHTML=mark
-const canvas=document.querySelector('canvas'),ctx=canvas.getContext('2d'),buttons=[...document.querySelectorAll('button')]
-let mode=0
+const canvas=document.querySelector('canvas'),ctx=canvas.getContext('2d'),buttons=[...document.querySelectorAll('nav button')]
+let mode=0,elapsed=0,drawFrame
+const motion=document.querySelector('#motion')
+const reduced=matchMedia('(prefers-reduced-motion: reduce)')
+let paused=reduced.matches,visible=false,timer
+function updateMotion(){
+ clearInterval(timer)
+ const label=paused?'Play animation':'Pause animation'
+ motion.title=label
+ motion.setAttribute('aria-label',label)
+ motion.querySelector('path').setAttribute('d',paused?'M4 1l10 7-10 7z':'M3 2h4v12H3zM9 2h4v12H9z')
+ if(paused||!visible||document.hidden)return
+ let last=performance.now()
+ timer=setInterval(()=>{
+  const now=performance.now()
+  elapsed+=Math.min(now-last,200)/1000
+  last=now
+  drawFrame(elapsed)
+ },80)
+}
+motion.onclick=()=>{paused=!paused;updateMotion()}
+reduced.onchange=()=>{paused=reduced.matches;updateMotion()}
+new IntersectionObserver(([entry])=>{
+ visible=entry.isIntersecting
+ updateMotion()
+}).observe(canvas)
+document.addEventListener('visibilitychange',updateMotion)
 function paint(){
  const unit=Math.max(2,canvas.clientWidth/520,canvas.clientHeight/310),w=canvas.width=Math.round(canvas.clientWidth/unit),h=canvas.height=Math.round(canvas.clientHeight/unit),lake=Math.round(.65*h)
  let seed=281,r=()=> (seed=seed*16807%2147483647)/2147483647
- const box=(x,y,a,b,c)=>{ctx.fillStyle=c;ctx.fillRect(Math.floor(x),Math.floor(y),Math.ceil(a),Math.ceil(b))}
+ // Cache the mountains and forest so only moving elements need redrawing.
+ const terrain=document.createElement('canvas')
+ terrain.width=w
+ terrain.height=h
+ let target=terrain.getContext('2d')
+ const box=(x,y,a,b,c)=>{target.fillStyle=c;target.fillRect(Math.floor(x),Math.floor(y),Math.ceil(a),Math.ceil(b))}
  const [sky,low,light,shade,far,snow,mid,forest,near,ink,water,glint,leaf]=[
  '3984df 99e2ff fffde2 c5e7ff 82bce8 ecfaff 508eca 2769a0 144c69 092740 42b8d2 b6f5ed 268576',
  '704896 ffaf78 fff0ac f08c87 bd7192 ffc1a0 8e5684 603e73 392f59 191d3f b96683 ffce94 884964',
  '081333 455998 c8eeff 485594 364883 8ea8dc 283971 1b2854 101e40 060f25 224681 82bcfa 1b3855'][mode].split(' ').map(v=>'#'+v)
  function gradient(y,end,a,b){let g=ctx.createLinearGradient(0,y,0,end);g.addColorStop(0,a);g.addColorStop(1,b);box(0,y,w,end-y,g)}
- gradient(0,lake,sky,low)
- function disc(x,y,d,c){for(let j=-d;j<=d;j++){let t=Math.round(Math.sqrt(d*d-j*j));box(x-t,y+j,2*t+1,1,c)}}
- if(mode===2)for(let i=0;i<w*h/510;i++){let x=r()*w,y=r()*lake;box(x,y,1,1,light);if(i%13===0){box(x-1,y,3,1,light);box(x,y-1,1,3,light)}}
- let sx=w*.77,sy=h*(mode===1?.475:.176)
- disc(sx,sy,Math.round(h*.054),mode===0?'#fff6b0':light)
- for(let [u,v,s] of [[.05,.21,1],[.29,.118,.45],[.93,.35,1.1],[.63,.19,.33],[.17,.44,.55],[.8,.408,.38]]){
- let x=u*w,y=v*h,d=Math.min(h,w)*.053*s
- for(let i=0;i<14;i++){let p=(r()-.5)*6*d,t=d*(.36+r()*.72)*(1-Math.abs(p)/(5*d));disc(x+p,y-t,Math.ceil(t),mode===2?mid:light)}
- box(x-3.6*d,y-2,d*7,3,shade)
- for(let i=0;i<7;i++)box(x+(r()-.6)*8*d,y+r()*6,d*r()*2,1,shade)
- }
- for(let i=0;i<5;i++){let x=w*(.03+i*.025),y=h*(.30+r()*.08);box(x,y,2,1,ink);box(x+2,y+1,2,1,ink);box(x+4,y,2,1,ink)}
  function tree(x,y,t,c,highlight){
  box(x-1,y-t,2,t,c)
  for(let k=2;k<t*.91;k++){let a=Math.floor((k*.21)*(1-(k%Math.max(3,Math.floor(t/6)))/t*2)+r()*1.6);box(x-a,y-t+k,2*a+1,1,c);if(highlight&&r()>.38)box(x-a,y-t+k,1+r()*a*.68,1,highlight)}
@@ -155,9 +177,6 @@ function paint(){
  if(!j&&z<h*.505)box(x,z,1,(h*.505-z)*(.2+r()*.4),snow)
  if(j===2&&x%2===0)tree(x,z+2,3+r()*7,forest)
  }}
- gradient(lake,h,water,mid)
- for(let i=0;i<w*1.35;i++){let x=r()*w,y=lake+r()*(h-lake);box(x,y,1+r()*9,1,r()>.6?glint+'88':forest+'55')}
- for(let i=0;i<76;i++){let t=r();box(sx+(r()-.5)*(12+55*t)-3,lake+t*h*.28,r()*11+1,1,light)}
  for(let side of [0,1])for(let j=0;j<2;j++){
  let length=w*(j?.335:.41)
  for(let i=0;i<length;i++){
@@ -167,6 +186,74 @@ function paint(){
  }}
  for(let i=0;i<w;i++){let y=h*(.96-.095*Math.abs(2*i/w-1)+.012*Math.cos(i*.07));box(i,y-r()*5,1,h-y+6,ink)
  if(r()<.27){let t=r()*9;box(i,y-t,1,t+1,leaf);if(r()<.45)box(i-1,y-t,3,2,r()<.55?light:'#ff9983')}}
+ target=ctx
+ const sx=w*.77,sy=h*(mode===1?.475:.176)
+ function disc(x,y,d,c){
+  for(let j=-d;j<=d;j++){
+   const span=Math.round(Math.sqrt(d*d-j*j))
+   box(x-span,y+j,2*span+1,1,c)
+  }
+ }
+ drawFrame=time=>{
+  seed=745
+  gradient(0,lake,sky,low)
+  if(mode===2){
+   for(let i=0;i<w*h/510;i++){
+    const x=r()*w,y=r()*lake
+    ctx.globalAlpha=.65+.35*Math.sin(time*(1+r())+i)
+    box(x,y,1,1,light)
+    if(i%13===0){box(x-1,y,3,1,light);box(x,y-1,1,3,light)}
+   }
+   // A short meteor crosses the upper sky between long quiet spells.
+   const phase=(time+10)%16
+   if(phase<1.3){
+    for(let i=0;i<22;i++){
+     ctx.globalAlpha=(1-i/22)*Math.sin(phase*Math.PI/1.3)
+     box(w*.37-86*phase+i,h*.04+30*phase-i*.35,2,1,light)
+    }
+   }
+   ctx.globalAlpha=1
+  }
+  disc(sx,sy,Math.round(h*.054),mode===0?'#fff6b0':light)
+  seed=281
+  for(const [u,v,s] of [[.05,.21,1],[.29,.118,.45],[.93,.35,1.1],[.63,.19,.33],[.17,.44,.55],[.8,.408,.38]]){
+   const d=Math.min(h,w)*.053*s,y=v*h
+   const x=(u*w+6*d+time*(1.4+s*2))%(w+12*d)-6*d
+   for(let i=0;i<14;i++){
+    const p=(r()-.5)*6*d,t=d*(.36+r()*.72)*(1-Math.abs(p)/(5*d))
+    disc(x+p,y-t,Math.ceil(t),mode===2?mid:light)
+   }
+   box(x-3.6*d,y-2,d*7,3,shade)
+   for(let i=0;i<7;i++)box(x+(r()-.6)*8*d,y+r()*6,d*r()*2,1,shade)
+  }
+  if(mode!==2)for(let i=0;i<5;i++){
+   const x=(time*11+w*.03+65)%(w+140)-65+i*11
+   const y=h*(.29+r()*.06)+3*Math.sin(time+i*.6)
+   const wing=Math.round(1.3*Math.cos(time*7+i*1.6))
+   box(x,y-wing,2,1,ink);box(x+2,y,2,1,ink);box(x+4,y-wing,2,1,ink)
+  }
+  gradient(lake,h,water,mid)
+  seed=839
+  for(let i=0;i<w*1.35;i++){
+   const x=r()*w,y=lake+r()*(h-lake)
+   const wave=Math.sin(time*2+y*.5+x*.09)
+   box(x+3*wave,y,1+r()*9,1,r()>.6?glint+'88':forest+'55')
+  }
+  for(let i=0;i<76;i++){
+   const t=r(),wave=Math.sin(time*3+t*54)
+   box(sx+(r()-.5)*(12+55*t)-3+wave*3,lake+t*h*.28,1+r()*8*(1+wave*.6),1,light)
+  }
+  ctx.drawImage(terrain,0,0)
+  if(mode!==0)for(let i=0;i<w/19;i++){
+   const x=r()*w+5*Math.sin(time*.7+i),y=h*(.72+r()*.23)+4*Math.cos(time+i)
+   ctx.globalAlpha=Math.max(0,Math.sin(time*1.6+i*7))
+   box(x,y,1,1,'#fff8a6')
+   ctx.globalAlpha*=.25
+   box(x-1,y-1,3,3,'#ffe978')
+  }
+  ctx.globalAlpha=1
+ }
+ drawFrame(elapsed)
 }
 function sceneAt(hour){
  return hour < 6 || hour >= 20 ? 2 : hour >= 17 ? 1 : 0

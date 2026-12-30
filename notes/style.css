@@ -1,0 +1,34 @@
+.notes-link{position:absolute;top:12px;left:12px;z-index:1;padding:10px 16px;color:white;background:#081933cc;border:1px solid #ffffff70;border-radius:24px;font:600 .94rem system-ui;text-decoration:none}
+.notes-link:hover{background:#081933;color:white}
+.notes-heading,.mast{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px}
+.notes-heading h2{margin:0}
+.note-card{display:grid;grid-template-columns:24% 1fr;overflow:hidden;background:white;border:1px solid #cbd7e5;border-radius:16px;text-decoration:none;color:#3c526b;line-height:1.5;margin:0 0 22px;transition:box-shadow .2s,border-color .2s}
+.note-card:hover,.note-card:focus-visible{border-color:#5793ca;box-shadow:0 8px 25px #245d9a18;color:#112644}
+.cover{display:grid;place-items:center;background:linear-gradient(#102954,#3268a4)}
+.cover svg{width:100%;max-width:220px}
+.summary{padding:clamp(18px,3vw,30px);display:grid;gap:6px}
+.summary strong{font-size:clamp(1.2rem,2.6vw,1.55rem);line-height:1.25;letter-spacing:-.03em;color:#112644}
+.meta{font:600 .9rem/1.55 system-ui;color:#215986}
+@keyframes float-reader{50%{transform:translateY(-3px)}}
+@keyframes blink{0%,92%,100%{transform:scaleY(1)}96%{transform:scaleY(.12)}}
+@media(prefers-reduced-motion:no-preference){
+ .note-card:is(:hover,:focus-visible) .reader{animation:float-reader 2s ease-in-out infinite}
+ .note-card:is(:hover,:focus-visible) .eyes{transform-origin:center;transform-box:fill-box;animation:blink 2.5s infinite}
+}
+@media(max-width:600px){.note-card{grid-template-columns:1fr}.cover svg{width:140px}}
+body.journal{margin:0;background:#f7faff;color:#112644;font:1.1rem/1.72 system-ui}
+.journal main,.mast{width:min(89%,740px);margin:auto}
+.mast{padding:24px 0;border-bottom:1px solid #cbd7e5;font-size:1rem;font-weight:650}
+.journal main{padding:clamp(32px,6vw,70px) 0 80px}
+.journal a:not(.note-card){color:#125ca1;text-underline-offset:4px}
+.journal h1,.journal h2{line-height:1.16;letter-spacing:-.04em}
+.journal h1{font-size:clamp(2.1rem,6vw,3.25rem);margin:12px 0 24px}
+.journal h2{margin:40px 0 12px;font-size:1.55rem}
+.journal p{color:#344c66}
+.journal footer{margin-top:44px;padding-top:18px;border-top:1px solid #cbd7e5}
+.lab{margin:28px 0;border-radius:16px;background:#102954;color:white;padding:clamp(16px,4vw,28px);font-size:1rem}
+.lab h2{margin:0 0 12px}
+.lab p{color:#e0efff}
+.lab select{max-width:100%;display:block;font:inherit;padding:8px;border-radius:8px;margin:6px 0 18px}
+.lab ol{padding-left:24px;font-family:ui-monospace,monospace;font-size:.94rem;color:#adf4ea}
+.lab output{display:block;padding-top:14px;border-top:1px solid #6580a1}

@@ -1,0 +1,24 @@
+<a class="note-card" href="{{ entry.url }}">
+  <span class="cover" aria-hidden="true">
+    <svg viewBox="0 0 100 72" shape-rendering="crispEdges">
+      <path fill="#b1dfff" d="M9 17h2v2H9zM78 12h2v2h-2zM87 31h2v2h-2zM17 53h2v2h-2zM65 4h1v1h-1zM24 25h1v1h-1z"/>
+      <path fill="#81e8ed" d="M16 30h3v3h3v3h-3v3h-3v-3h-3v-3h3zM82 48h2v2h2v2h-2v2h-2v-2h-2v-2h2z"/>
+      <path fill="#112644" d="M28 62h44v3H28z"/>
+      <g class="reader">
+        <path fill="#a6cff7" d="M49 15h2v9h-2zM26 29h48v12H26z"/>
+        <path fill="#ffd071" d="M47 12h6v6h-6z"/>
+        <path fill="#f2faff" d="M34 21h32v3h4v20h-4v3H34v-3h-4V24h4z"/>
+        <path fill="#112644" d="M35 27h30v14H35z"/>
+        <path class="eyes" fill="#67f5e1" d="M41 31h4v6h-4zM55 31h4v6h-4z"/>
+        <path fill="#ffc46e" d="M30 44h12v2h6v2h4v-2h6v-2h12v12H58v2H42v-2H30z"/>
+        <path fill="#cb693a" d="M49 48h2v10h-2z"/>
+        <path fill="#f2faff" d="M27 48h7v6h-7zM66 48h7v6h-7z"/>
+      </g>
+    </svg>
+  </span>
+  <span class="summary">
+    <span class="meta">{{ entry.series }} · {{ entry.reading_time }} min read</span>
+    <strong>{{ entry.title }}</strong>
+    <span>{{ entry.description }}</span>
+  </span>
+</a>

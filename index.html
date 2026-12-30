@@ -1,3 +1,6 @@
+---
+layout: null
+---
 <!doctype html>
 <html lang="en">
 <meta charset="utf-8">
@@ -39,7 +42,9 @@ section h2{font-size:1.35rem;margin-bottom:18px}
 #motion:hover{background:#081933de}
 #motion svg{fill:currentColor;stroke:none;width:17px;height:17px}
 </style>
+<link rel="stylesheet" href="/notes/style.css">
 <header>
+<a class="notes-link" href="/notes/">Engineering Notes</a>
 <canvas aria-hidden="true"></canvas>
 <h1 aria-label="Jin Liu"><svg viewBox="0 0 37 9" fill="#fffdeb" shape-rendering="crispEdges" aria-hidden="true"></svg></h1>
 <nav aria-label="Time of day">
@@ -57,6 +62,13 @@ section h2{font-size:1.35rem;margin-bottom:18px}
 </div>
 <div class="links"><a href="https://github.com/JinL0">GitHub</a><a href="https://www.linkedin.com/in/jin-liu-a5b697140/">LinkedIn</a><a href="https://scholar.google.com/citations?user=W1PynqcAAAAJ&amp;hl=en">Google Scholar</a></div>
 </div>
+<section id="notes">
+<div class="notes-heading"><h2>Engineering Notes</h2><a href="/notes/">All notes</a></div>
+{% assign latest = site.notes | sort: "date" | reverse %}
+{% for entry in latest limit:1 %}
+{% include note-card.html %}
+{% endfor %}
+</section>
 <section>
 <h2>Experience</h2>
 <article>

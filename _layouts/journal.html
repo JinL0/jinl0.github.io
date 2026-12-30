@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{{ page.title | escape }} · Jin Liu</title>
+<meta name="description" content="{{ page.description | escape }}">
+<link rel="stylesheet" href="/notes/style.css">
+<body class="journal">
+<nav class="mast"><a href="/">Jin Liu</a><a href="/notes/">Engineering Notes</a></nav>
+<main>
+{% if page.series %}
+<div class="meta">{{ page.series }} · {{ page.date | date: "%b %d, %Y" }} · {{ page.reading_time }} min read</div>
+{% endif %}
+<h1>{{ page.title | escape }}</h1>
+{{ content }}
+{% if page.series %}<footer><a href="/notes/">All engineering notes</a></footer>{% endif %}
+</main>
+</body>
+</html>

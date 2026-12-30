@@ -1,0 +1,50 @@
+<div class="lab" id="review-lab" hidden>
+  <h2>Try a review lookup</h2>
+  <p>Who reviewed PR #42? Change the fictional records or the lookup budget to see the decision trace.</p>
+  <label>Review evidence
+    <select id="evidence">
+      <option value="direct">In the PR summary</option>
+      <option value="history" selected>Only in the review log</option>
+      <option value="missing">No recorded review</option>
+    </select>
+  </label>
+  <label>Lookup budget
+    <select id="budget"><option value="1">1 call</option><option value="2" selected>2 calls</option></select>
+  </label>
+  <div aria-live="polite" aria-atomic="true">
+    <ol id="trace"></ol>
+    <output id="answer"></output>
+  </div>
+</div>
+<script>
+(function(){
+  const lab=document.getElementById('review-lab')
+  const evidence=lab.querySelector('#evidence')
+  const budget=lab.querySelector('#budget')
+  const trace=lab.querySelector('#trace')
+  function run(){
+    const records={
+      summary:{author:'Kai',reviewer:evidence.value==='direct'?'Sam':null},
+      log:{reviewer:evidence.value==='history'?'Sam':null}
+    }
+    const steps=[]
+    let reviewer=records.summary.reviewer
+    steps.push('PR #42 · Author: '+records.summary.author+' · Reviewer: '+(reviewer||'unlisted'))
+    if(!reviewer && Number(budget.value)>1){
+      reviewer=records.log.reviewer
+      steps.push('Review log · '+(reviewer?'Approved by '+reviewer:'No review found'))
+    }
+    trace.replaceChildren(...steps.map(text=>{
+      const item=document.createElement('li')
+      item.textContent=text
+      return item
+    }))
+    const result=reviewer?reviewer+' reviewed PR #42.':
+      steps.length===1?'Unknown. The budget ran out before checking the log.':'Unknown. Neither record identifies a reviewer.'
+    lab.querySelector('output').textContent=result+' ('+steps.length+' of '+budget.value+' calls used)'
+  }
+  lab.addEventListener('change',run)
+  run()
+  lab.hidden=false
+})()
+</script>

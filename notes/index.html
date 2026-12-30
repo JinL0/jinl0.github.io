@@ -1,0 +1,10 @@
+---
+layout: journal
+title: Engineering Notes
+description: Jin Liu’s engineering notes on AI systems, experiments and design decisions.
+---
+<p>I’m starting with <a href="https://cs329z.stanford.edu/">Stanford CS329Z, Engineering AI Agents</a>. Each note explores one design decision through a small experiment. These are my independent notes.</p>
+{% assign entries = site.notes | sort: "date" | reverse %}
+{% for entry in entries %}
+{% include note-card.html %}
+{% endfor %}

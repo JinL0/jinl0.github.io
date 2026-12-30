@@ -1,1 +1,5 @@
 theme: jekyll-theme-architect
+collections:
+  notes:
+    output: true
+    permalink: /notes/:name/

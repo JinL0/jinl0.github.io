@@ -19,11 +19,14 @@ I’m a senior machine learning engineer at Genentech in San Francisco. I build 
 
 ## Selected publications
 
+- [Biomedical AI Agent Efficiency: Benchmarking and Improvement with TraceCoach](https://arxiv.org/abs/2612.23640) · arXiv, 2026
 - [SpatialAgent](https://doi.org/10.1101/2025.04.03.646459) · bioRxiv, 2025
 - [Multimodal large language model for follow-up recommendations for pancreatic cystic lesions](https://doi.org/10.2214/AJR.25.32729) · American Journal of Roentgenology, 2025
 - [HypoGeneAgent](https://arxiv.org/abs/2509.09740) · arXiv, 2025
 
-## Featured project
+## Featured projects
+
+[SpatialAgent](https://github.com/Genentech/SpatialAgent) · I added [local Ollama and vLLM support](https://github.com/Genentech/SpatialAgent/pull/12) and [updated hosted model defaults](https://github.com/Genentech/SpatialAgent/pull/13).
 
 [HA-ORG](https://github.com/JinL0/ha-org) traces how people and coding agents request, review and merge changes using an ontology and SPARQL queries.
 

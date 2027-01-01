@@ -1,0 +1,39 @@
+<script>
+// Share the current landscape palette across the portfolio and notes.
+window.landscape = (() => {
+  const root = document.documentElement
+  const themes = ['day','sunset','night']
+  const key = 'jin-landscape'
+  let active, localChoice
+  function period(now) {
+    const hour = now.getHours()
+    const index = hour < 6 || hour >= 20 ? 2 : hour >= 17 ? 1 : 0
+    const start = new Date(now)
+    if (hour < 6) start.setDate(start.getDate() - 1)
+    start.setHours([6,17,20][index],0,0,0)
+    return {index, start: start.getTime()}
+  }
+  function sync() {
+    const current = period(new Date())
+    let choice = localChoice
+    try { choice = JSON.parse(localStorage.getItem(key)) || choice } catch {}
+    const index = choice?.start === current.start && themes.includes(choice.theme)
+      ? themes.indexOf(choice.theme) : current.index
+    if (active === index) return
+    active = index
+    root.dataset.scene = themes[index]
+    window.dispatchEvent(new CustomEvent('scenechange',{detail:index}))
+  }
+  function choose(index) {
+    localChoice = {start:period(new Date()).start, theme:themes[index]}
+    try { localStorage.setItem(key,JSON.stringify(localChoice)) } catch {}
+    sync()
+  }
+  sync()
+  setInterval(sync,10000)
+  window.addEventListener('pageshow',sync)
+  window.addEventListener('storage',sync)
+  document.addEventListener('visibilitychange',sync)
+  return {choose, get index(){ return active }}
+})()
+</script>

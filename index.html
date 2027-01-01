@@ -4,12 +4,13 @@ layout: null
 <!doctype html>
 <html lang="en">
 <meta charset="utf-8">
+{% include theme.html %}
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Jin Liu | Senior Machine Learning Engineer</title>
 <meta name="description" content="Jin Liu is a senior machine learning engineer at Genentech in San Francisco. Explore his work on AI platforms, research tools and biomedical imaging.">
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#f7faff;color:#112644;font:16px system-ui}
+body{margin:0;background:var(--page);color:var(--heading);font:16px system-ui}
 canvas{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated}
 header{position:relative;height:clamp(310px,46svh,510px);display:grid;justify-items:center}
 h1{position:absolute;top:32%;transform:translateY(-50%);margin:0; width:min(64vw,47vh,420px);filter:drop-shadow(0 .4vw #273763) drop-shadow(0 .2vw #273763)}
@@ -23,15 +24,15 @@ button svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8
 main{max-width:960px;margin:auto;padding:clamp(32px,5vw,64px) 6% 80px;box-sizing:content-box}
 h2,h3,p{margin:0}
 h2{font-size:clamp(1.55rem,3vw,2rem);letter-spacing:-.04em}
-p{line-height:1.65;color:#3c526b;max-width:64ch;margin-top:8px}
-a{color:#125ca1;text-underline-offset:4px}
-a:hover{color:#963e24}
+p{line-height:1.65;color:var(--text);max-width:64ch;margin-top:8px}
+a{color:var(--link);text-underline-offset:4px}
+a:hover{color:var(--highlight)}
 section{margin-top:42px}
-article{border-top:1px solid #cbd7e5;padding:22px 0;display:grid;grid-template-columns:32% 1fr;gap:20px}
+article{border-top:1px solid var(--line);padding:22px 0;display:grid;grid-template-columns:32% 1fr;gap:20px}
 article p{margin:0}
 article p+p{margin-top:10px}
 article h3{font-size:1.08rem}
-.date{display:block;font-size:.92rem;color:#50647c;margin-top:5px;font-weight:400}
+.date{display:block;font-size:.92rem;color:var(--muted);margin-top:5px;font-weight:400}
 .links{max-width:250px}
 @media(max-width:740px){.links{max-width:none}}
 section h2{font-size:1.35rem;margin-bottom:18px}
@@ -42,7 +43,7 @@ section h2{font-size:1.35rem;margin-bottom:18px}
 #motion:hover{background:#081933de}
 #motion svg{fill:currentColor;stroke:none;width:17px;height:17px}
 </style>
-<link rel="stylesheet" href="/notes/style.css">
+<link rel="stylesheet" href="/notes/style.css?v=landscape">
 <header>
 <a class="notes-link" href="/notes/">Engineering Notes</a>
 <canvas aria-hidden="true"></canvas>
@@ -94,6 +95,13 @@ section h2{font-size:1.35rem;margin-bottom:18px}
 <section>
 <h2>Selected publications</h2>
 <article>
+<h3>TraceCoach<span class="date">arXiv · Dec 2026</span></h3>
+<div>
+<p><a href="https://arxiv.org/abs/2612.23640">Biomedical AI Agent Efficiency: Benchmarking and Improvement with TraceCoach</a></p>
+<p>We tracked how much time and how many tokens biomedical agents used across a task. On Eval1-100, TraceCoach cut main-model token use by 31.8% while accuracy stayed about the same.</p>
+</div>
+</article>
+<article>
 <h3>SpatialAgent<span class="date">bioRxiv · 2025</span></h3>
 <p><a href="https://doi.org/10.1101/2025.04.03.646459">An autonomous AI agent for spatial biology</a></p>
 </article>
@@ -107,7 +115,11 @@ section h2{font-size:1.35rem;margin-bottom:18px}
 </article>
 </section>
 <section>
-<h2>Featured project</h2>
+<h2>Featured projects</h2>
+<article>
+<h3><a href="https://github.com/Genentech/SpatialAgent">SpatialAgent</a><span class="date">Open-source contributor</span></h3>
+<p>I added <a href="https://github.com/Genentech/SpatialAgent/pull/12">support for local Ollama and vLLM chat endpoints</a> and updated the <a href="https://github.com/Genentech/SpatialAgent/pull/13">default models for OpenAI, Claude, Gemini and Amazon Bedrock</a> across the agent, tools and examples.</p>
+</article>
 <article>
 <h3><a href="https://github.com/JinL0/ha-org">HA-ORG</a></h3>
 <p>Who requested a code change, which agent wrote it, and who reviewed it? I use an ontology and SPARQL queries to trace those decisions across pull requests.</p>
@@ -267,31 +279,13 @@ function paint(){
  }
  drawFrame(elapsed)
 }
-function sceneAt(hour){
- return hour < 6 || hour >= 20 ? 2 : hour >= 17 ? 1 : 0
-}
 function selectScene(index){
  mode=index
  buttons.forEach((button,i)=>button.setAttribute('aria-pressed',String(i===index)))
  paint()
 }
-// Keep manual selections until the next local time period.
-let lastPeriod
-function syncClock(){
- const now=new Date()
- const scene=sceneAt(now.getHours())
- const start=new Date(now)
- if(now.getHours()<6) start.setDate(start.getDate()-1)
- start.setHours([6,17,20][scene],0,0,0)
- if(lastPeriod!==start.getTime()){
-  lastPeriod=start.getTime()
-  selectScene(scene)
- }
-}
-buttons.forEach((button,i)=>button.onclick=()=>selectScene(i))
+buttons.forEach((button,i)=>button.onclick=()=>landscape.choose(i))
+window.addEventListener('scenechange',event=>selectScene(event.detail))
 onresize=paint
-syncClock()
-setInterval(syncClock,1000)
-document.addEventListener('visibilitychange',syncClock)
-window.addEventListener('pageshow',syncClock)
+selectScene(landscape.index)
 </script></html>
